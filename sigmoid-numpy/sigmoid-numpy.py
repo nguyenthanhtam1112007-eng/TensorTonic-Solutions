@@ -1,9 +1,11 @@
 import numpy as np
-import math
+
 def sigmoid(x: list | float) -> np.ndarray | float:
     """
     Returns the sigmoid value for a scalar or each element of a list.
     """
     # Write code here
-    return (1/(1+np.exp(-np.array(x))))
+    x = np.array(x)
+    sigmoid = 1/(1+np.exp(-x))
+    return sigmoid
     pass

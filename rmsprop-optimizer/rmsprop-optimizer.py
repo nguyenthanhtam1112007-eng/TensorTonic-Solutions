@@ -12,7 +12,10 @@ def rmsprop_step(
     Returns (new_w, new_s) with the same shapes as the inputs.
     """
     # Write code here
-    new_s = beta*np.array(s) + (1-beta)*(np.array(g)**2)
-    new_w = np.array(w) - (lr/np.sqrt(new_s+eps))*np.array(g)
+    w = np.array(w)
+    g = np.array(g)
+    s = np.array(s)
+    new_s = beta*s + (1-beta)*g**2
+    new_w = w - (lr/np.sqrt(new_s + eps))*g
     return new_w, new_s
     pass

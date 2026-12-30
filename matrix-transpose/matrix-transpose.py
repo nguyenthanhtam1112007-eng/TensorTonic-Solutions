@@ -5,6 +5,13 @@ def matrix_transpose(A: list) -> np.ndarray:
     Returns the transposed matrix as a NumPy array.
     """
     # Write code here
-    A = np.array(A)
-    return A.T
+    m = len(A)
+    n = len(A[0])
+    result = []
+    for i in range(n):
+        row = []
+        for j in range(m):
+            row.append(A[j][i])
+        result.append(row)
+    return np.array(result)
     pass

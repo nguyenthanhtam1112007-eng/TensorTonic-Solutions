@@ -15,10 +15,15 @@ def adam_step(
     Returns (param_new, m_new, v_new) as NumPy arrays.
     """
     # Write code here
-    m_new = beta1*np.array(m) + (1-beta1)*np.array(grad)
-    v_new = beta2*np.array(v) + (1-beta2)*np.array(grad)**2
-    m_hat = m_new/(1-beta1**t)
-    v_hat = v_new/(1-beta2**t)
-    param_new = np.array(param) - lr*(m_hat/(np.sqrt(v_hat)-eps))
+    param = np.array(param)
+    grad = np.array(grad)
+    m = np.array(m)
+    v = np.array(v)
+    m_new = beta1*m + (1-beta1)*grad
+    v_new = beta2*v + (1-beta2)*grad**2
+    bias_m = m_new/(1-beta1**t)
+    bias_v = v_new/(1-beta2**t)
+    param_new = param - lr*(bias_m/(np.sqrt(bias_v) + eps))
     return param_new, m_new, v_new
+    
     pass
